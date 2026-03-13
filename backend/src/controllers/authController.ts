@@ -43,7 +43,6 @@ export const loginValidation = [
 const handleValidationErrors = (req: Request, res: Response): boolean => {
   const errors = validationResult(req);
   if (!errors.isEmpty()) {
-    console.log('Validation errors details:', JSON.stringify(errors.array(), null, 2));
     logger.warn('Validation errors', { errors: errors.array(), path: req.path });
     res.status(400).json({ 
       error: 'Validation failed', 

@@ -37,9 +37,7 @@ const cleanupExpiredCache = (): void => {
   
   expiredKeys.forEach(key => responseCache.delete(key));
   
-  if (expiredKeys.length > 0) {
-    console.log(`Cleaned up ${expiredKeys.length} expired cache entries`);
-  }
+
 };
 
 // 限制缓存大小
@@ -53,7 +51,6 @@ const limitCacheSize = (): void => {
       responseCache.delete(entries[i][0]);
     }
     
-    console.log(`Limited cache size by removing ${removeCount} oldest entries`);
   }
 };
 
@@ -67,7 +64,6 @@ const getCachedResponse = (message: string, botType: string): string | null => {
   const entry = responseCache.get(key);
   
   if (entry && Date.now() - entry.timestamp < CACHE_CONFIG.TTL) {
-    console.log(`Cache hit for key: ${key.substring(0, 50)}...`);
     return entry.response;
   }
   
@@ -87,7 +83,6 @@ const cacheResponse = (message: string, botType: string, response: string): void
   });
   
   limitCacheSize();
-  console.log(`Cached response for key: ${key.substring(0, 50)}...`);
 };
 
 // 获取缓存统计信息
@@ -103,7 +98,6 @@ export const getCacheStats = () => {
 // 清空缓存
 export const clearCache = (): void => {
   responseCache.clear();
-  console.log('Cache cleared');
 };
 
 export const generateAIResponse = async (message: string, botType: string): Promise<string> => {
