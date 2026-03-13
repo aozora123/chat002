@@ -58,9 +58,9 @@ export const register = async (req: Request, res: Response) => {
   try {
     // 检查验证错误
     if (handleValidationErrors(req, res)) return;
-    
+
     const { username, email, password } = req.body;
-    
+
     logger.info('Register request received', { username, email: email.substring(0, 3) + '...' });
 
     // Hash password
@@ -81,6 +81,8 @@ export const register = async (req: Request, res: Response) => {
       { expiresIn: '24h' }
     );
 
+    logger.info('User registered successfully', { userId: user.id, username });
+
     res.status(201).json({
       message: 'User created successfully',
       token,
@@ -91,10 +93,12 @@ export const register = async (req: Request, res: Response) => {
       },
     });
   } catch (error: any) {
+    logger.error('Registration failed', { error: error.message, username: req.body?.username });
+
     if (error.name === 'SequelizeUniqueConstraintError') {
       return res.status(409).json({ error: 'Username or email already exists' });
     }
-    res.status(500).json({ error: error.message });
+    res.status(500).json({ error: 'Internal server error during registration' });
   }
 };
 
@@ -102,21 +106,23 @@ export const login = async (req: Request, res: Response) => {
   try {
     // 检查验证错误
     if (handleValidationErrors(req, res)) return;
-    
+
     const { username, password } = req.body;
-    
+
     logger.info('Login request received', { username });
 
     // Find user
     const user = await User.findOne({ where: { username } });
     if (!user) {
-      return res.status(404).json({ error: 'Invalid credentials' });
+      logger.warn('Login failed - user not found', { username });
+      return res.status(401).json({ error: 'Invalid credentials' });
     }
 
     // Verify password
     const validPassword = await bcrypt.compare(password, user.password);
     if (!validPassword) {
-      return res.status(404).json({ error: 'Invalid credentials' });
+      logger.warn('Login failed - invalid password', { username, userId: user.id });
+      return res.status(401).json({ error: 'Invalid credentials' });
     }
 
     // Generate JWT
@@ -125,6 +131,8 @@ export const login = async (req: Request, res: Response) => {
       process.env.JWT_SECRET || 'default_secret',
       { expiresIn: '24h' }
     );
+
+    logger.info('User logged in successfully', { userId: user.id, username });
 
     res.json({
       message: 'Logged in successfully',
@@ -136,7 +144,8 @@ export const login = async (req: Request, res: Response) => {
       },
     });
   } catch (error: any) {
-    res.status(500).json({ error: error.message });
+    logger.error('Login failed', { error: error.message, username: req.body?.username });
+    res.status(500).json({ error: 'Internal server error during login' });
   }
 };
 

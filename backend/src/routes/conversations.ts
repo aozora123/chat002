@@ -23,15 +23,16 @@ import {
 
 const router = Router();
 
+// 注意：具体路由必须放在参数路由之前，否则会被错误匹配
+router.get('/bots/roles', authenticateToken, getBotRoles);
 router.get('/', authenticateToken, getConversations);
-router.get('/:id', getConversationByIdValidation, authenticateToken, getConversationById);
 router.post('/', createConversationValidation, authenticateToken, createConversation);
+router.get('/:id', getConversationByIdValidation, authenticateToken, getConversationById);
 router.put('/:id', updateConversationValidation, authenticateToken, updateConversation);
 router.delete('/:id', deleteConversationValidation, authenticateToken, deleteConversation);
 router.post('/:id/members', addMemberToGroupValidation, authenticateToken, addMemberToGroup);
 router.post('/:id/bots', addBotToGroupValidation, authenticateToken, addBotToGroup);
 router.post('/:id/tags', addTagToConversationValidation, authenticateToken, addTagToConversation);
 router.delete('/:id/tags', removeTagFromConversationValidation, authenticateToken, removeTagFromConversation);
-router.get('/bots/roles', authenticateToken, getBotRoles);
 
 export default router;

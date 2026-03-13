@@ -393,13 +393,6 @@ onMounted(async () => {
   }
 });
 
-onUnmounted(() => {
-  // Stop polling when leaving the chat view
-  if (chatStore.stopPolling) {
-    chatStore.stopPolling();
-  }
-});
-
 // Focus the title input when the modal is shown
 watch(showNewConversationForm, async (newValue) => {
   if (newValue) {
@@ -412,21 +405,7 @@ watch(showNewConversationForm, async (newValue) => {
     // Reset form when closing
     newConversationTitle.value = '';
     newConversationType.value = 'individual';
-  }
-});
-
-// Focus the title input when the modal is shown
-watch(showNewConversationForm, async (newValue) => {
-  if (newValue) {
-    // Wait for the DOM to update before focusing
-    await nextTick();
-    if (titleInputRef.value) {
-      titleInputRef.value.focus();
-    }
-  } else {
-    // Reset form when closing
-    newConversationTitle.value = '';
-    newConversationType.value = 'individual';
+    selectedBotRoles.value = [];
   }
 });
 
@@ -796,7 +775,7 @@ const loadAvailableUsers = async () => {
       }
       // Reload all conversations to ensure they have complete data
       await chatStore.loadConversations();
-    } catch (reloadError) {
+    } catch (reloadError: any) {
       console.debug('Could not reload conversations for user data extraction:', reloadError.message);
     }
 
@@ -808,7 +787,7 @@ const loadAvailableUsers = async () => {
       for (const member of chatStore.currentConversation.GroupMembers) {
         if (member.memberType === 'human' && member.User) {
           const userId = member.userId || member.User.id;
-          const userName = member.User.username || member.User.name || `User ${userId}`;
+          const userName = member.User.username || `User ${userId}`;
           
           if (!allUsersMap.has(userId)) {
             allUsersMap.set(userId, {
@@ -828,7 +807,7 @@ const loadAvailableUsers = async () => {
           for (const member of conversation.GroupMembers) {
             if (member.memberType === 'human' && member.User) {
               const userId = member.userId || member.User.id;
-              const userName = member.User.username || member.User.name || `User ${userId}`;
+              const userName = member.User.username || `User ${userId}`;
               
               if (!allUsersMap.has(userId)) {
                 allUsersMap.set(userId, {
@@ -846,9 +825,7 @@ const loadAvailableUsers = async () => {
             if (message.senderType === 'user' && message.senderId) {
               let username = `User ${message.senderId}`;
               
-              if (message.senderName) {
-                username = message.senderName;
-              } else if (currentUser && message.senderId === currentUser.id) {
+              if (currentUser && message.senderId === currentUser.id) {
                 username = currentUser.username || `User ${message.senderId}`;
               }
               
@@ -967,6 +944,69 @@ onUnmounted(() => {
 </script>
 
 <style scoped>
+.chat-container {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+  background-color: #f5f7fa;
+}
+
+.chat-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background-color: #ffffff;
+  overflow: hidden;
+}
+
+.message-input-container {
+  display: flex;
+  padding: 1rem;
+  border-top: 1px solid #e2e8f0;
+  background-color: #f8fafc;
+  gap: 0.75rem;
+}
+
+.message-input {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  border: 1px solid #cbd5e0;
+  border-radius: 12px;
+  resize: none;
+  font-family: inherit;
+  font-size: 0.95rem;
+  min-height: 44px;
+  max-height: 120px;
+  transition: all 0.3s;
+}
+
+.message-input:focus {
+  outline: none;
+  border-color: #4a6cf7;
+  box-shadow: 0 0 0 3px rgba(74, 108, 247, 0.15);
+}
+
+.send-button {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #4a6cf7 0%, #6a11cb 100%);
+  color: white;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  transition: all 0.3s;
+  box-shadow: 0 4px 12px rgba(74, 108, 247, 0.3);
+}
+
+.send-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(74, 108, 247, 0.4);
+}
+
 .chat-header {
   padding: 1.2rem 1.5rem;
   border-bottom: 1px solid #edf2f7;
