@@ -295,9 +295,21 @@ export const getConversationById = async (req: Request, res: Response) => {
       return res.status(404).json({ error: 'Conversation not found' });
     }
 
-    // Only allow users to access their own conversations
-    if (conversation.userId !== userId && !conversation.isGroup) {
+    // For individual conversations, only allow owner to access
+    if (!conversation.isGroup && conversation.userId !== userId) {
       return res.status(403).json({ error: 'Access forbidden' });
+    }
+
+    // For group conversations, allow owner and members to access
+    if (conversation.isGroup) {
+      const isOwner = conversation.userId === userId;
+      const isMember = conversation.GroupMembers?.some(
+        (member: any) => member.userId === userId && member.memberType === 'human'
+      );
+      
+      if (!isOwner && !isMember) {
+        return res.status(403).json({ error: 'Access forbidden - not a group member' });
+      }
     }
 
     res.json(conversation);
