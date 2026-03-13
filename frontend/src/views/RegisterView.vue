@@ -43,6 +43,23 @@
             required
             minlength="6"
           />
+          <div class="password-hints">
+            <p class="hint-title">Password requirements:</p>
+            <ul class="hint-list">
+              <li :class="{ satisfied: password.length >= 6 }">
+                {{ password.length >= 6 ? '✓' : '○' }} At least 6 characters
+              </li>
+              <li :class="{ satisfied: /[a-z]/.test(password) }">
+                {{ /[a-z]/.test(password) ? '✓' : '○' }} One lowercase letter
+              </li>
+              <li :class="{ satisfied: /[A-Z]/.test(password) }">
+                {{ /[A-Z]/.test(password) ? '✓' : '○' }} One uppercase letter
+              </li>
+              <li :class="{ satisfied: /\d/.test(password) }">
+                {{ /\d/.test(password) ? '✓' : '○' }} One number
+              </li>
+            </ul>
+          </div>
         </div>
         
         <div class="form-group">
@@ -291,6 +308,39 @@ const handleRegister = async () => {
   text-align: center;
   font-weight: 500;
   animation: shake 0.5s;
+}
+
+.password-hints {
+  margin-top: 0.8rem;
+  padding: 0.8rem 1rem;
+  background-color: #f8fafc;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+}
+
+.hint-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #4a5568;
+  margin-bottom: 0.5rem;
+}
+
+.hint-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.hint-list li {
+  font-size: 0.8rem;
+  color: #a0aec0;
+  padding: 0.2rem 0;
+  transition: color 0.3s ease;
+}
+
+.hint-list li.satisfied {
+  color: #38a169;
+  font-weight: 500;
 }
 
 @keyframes shake {
