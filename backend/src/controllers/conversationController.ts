@@ -316,9 +316,6 @@ export const createConversation = async (req: Request, res: Response) => {
     
     logger.info('Create conversation request received', { title: title.substring(0, 30) + (title.length > 30 ? '...' : ''), isGroup });
 
-    console.log('Creating conversation:', { title, isGroup, userId });
-    console.log('isGroup type:', typeof isGroup, 'isGroup value:', isGroup);
-
     if (!userId) {
       return res.status(401).json({ error: 'User not authenticated' });
     }
@@ -329,7 +326,6 @@ export const createConversation = async (req: Request, res: Response) => {
       isGroup: Boolean(isGroup),
     });
 
-    console.log('Created conversation:', conversation.toJSON());
     res.status(201).json(conversation);
   } catch (error: any) {
     console.error('Error creating conversation:', error);

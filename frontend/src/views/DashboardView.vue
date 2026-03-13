@@ -193,36 +193,36 @@ const filteredConversations = ref<any[]>([]);
 
 // Watch for route changes to handle tag filtering
 watch(() => route.query.tag, async (newTagId) => {
-  console.log('Route query tag changed:', newTagId);
+  // console.log('Route query tag changed:', newTagId);
   if (newTagId) {
     const tagId = parseInt(newTagId as string);
-    console.log('Setting selectedTagId to:', tagId);
+    // console.log('Setting selectedTagId to:', tagId);
     selectedTagId.value = tagId;
     try {
-      console.log('Fetching conversations for tag:', tagId);
+      // console.log('Fetching conversations for tag:', tagId);
       filteredConversations.value = await chatStore.getConversationsByTag(tagId);
-      console.log('Filtered conversations:', filteredConversations.value);
+      // console.log('Filtered conversations:', filteredConversations.value);
     } catch (error) {
       console.error('Failed to load filtered conversations:', error);
     }
   } else {
-    console.log('Clearing tag filter');
+    // console.log('Clearing tag filter');
     selectedTagId.value = null;
     filteredConversations.value = [];
   }
 }, { immediate: true });
 
 onMounted(async () => {
-  console.log('DashboardView mounted. isAuthenticated:', authStore.isAuthenticated, 'token exists:', !!authStore.token);
+  // console.log('DashboardView mounted. isAuthenticated:', authStore.isAuthenticated, 'token exists:', !!authStore.token);
 
   // Check if user is authenticated
   if (!authStore.isAuthenticated) {
     if (authStore.token) {
       // Token exists but isAuthenticated is false, this might indicate an issue
-      console.log('Token exists but isAuthenticated is false, trying to fetch user data...');
+      // console.log('Token exists but isAuthenticated is false, trying to fetch user data...');
       try {
         await authStore.fetchCurrentUser();
-        console.log('User data fetched successfully after token check');
+        // console.log('User data fetched successfully after token check');
       } catch (fetchError: any) {
         console.error('Failed to fetch user data after token check:', fetchError);
         router.push('/login');
@@ -230,7 +230,7 @@ onMounted(async () => {
       }
     } else {
       // No token and not authenticated, redirect to login
-      console.log('No token and not authenticated, redirecting to login');
+      // console.log('No token and not authenticated, redirecting to login');
       router.push('/login');
       return;
     }
@@ -239,7 +239,7 @@ onMounted(async () => {
   try {
     // Ensure user data is loaded, but only if it hasn't been loaded yet
     if (authStore.token && !authStore.user) {
-      console.log('Fetching current user data...');
+      // console.log('Fetching current user data...');
       try {
         await authStore.fetchCurrentUser();
       } catch (fetchError: any) {
@@ -249,7 +249,7 @@ onMounted(async () => {
         if (fetchError.name === 'AuthError' || 
             (fetchError.message && fetchError.message.includes('401 Unauthorized')) ||
             (fetchError.response && fetchError.response.status === 401)) {
-          console.log('Auth error detected, logging out and redirecting to login');
+          // console.log('Auth error detected, logging out and redirecting to login');
           authStore.logout();
           router.push('/login');
           return; // Stop execution
@@ -260,14 +260,14 @@ onMounted(async () => {
       }
     }
     
-    console.log('Loading conversations and tags...');
+    // console.log('Loading conversations and tags...');
     // Load conversations and tags
     await Promise.all([
       chatStore.loadConversations(),
       chatStore.loadTags()
     ]);
     
-    console.log('Dashboard initialized successfully');
+    // console.log('Dashboard initialized successfully');
   } catch (error: any) {
     console.error('Error initializing dashboard:', error);
     // Redirect to login if there's an auth-related issue
@@ -362,7 +362,7 @@ const isToday = (dateString: string) => {
 
 // Display conversations based on whether a tag is selected
 const displayConversations = computed(() => {
-  console.log('displayConversations called, selectedTagId:', selectedTagId.value, 'filteredConversations.length:', filteredConversations.value.length);
+  // console.log('displayConversations called, selectedTagId:', selectedTagId.value, 'filteredConversations.length:', filteredConversations.value.length);
   if (selectedTagId.value) {
     return filteredConversations.value;
   }

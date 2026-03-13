@@ -449,9 +449,9 @@ const startEdit = (conversation: any) => {
 const saveTitle = async (conversation: any) => {
   if (editTitle.value && editTitle.value !== conversation.title) {
     try {
-      console.log('Updating conversation title:', editTitle.value);
+      // console.log('Updating conversation title:', editTitle.value);
       await chatStore.updateConversationTitle(conversation.id, editTitle.value);
-      console.log('Title updated successfully');
+      // console.log('Title updated successfully');
       await chatStore.loadConversations(); // Refresh the list
     } catch (error) {
       console.error('Failed to update conversation title:', error);
@@ -466,9 +466,9 @@ const saveTitle = async (conversation: any) => {
 const deleteConversation = async (id: number) => {
   if (confirm('Are you sure you want to delete this conversation?')) {
     try {
-      console.log('Attempting to delete conversation with ID:', id);
+      // console.log('Attempting to delete conversation with ID:', id);
       await chatStore.deleteConversation(id);
-      console.log('Conversation deleted successfully');
+      // console.log('Conversation deleted successfully');
       await chatStore.loadConversations(); // Refresh the list
       
       // If the deleted conversation was the current one, clear it
@@ -560,9 +560,9 @@ const createNewConversation = async () => {
   }
   
   try {
-    console.log('Creating conversation with isGroup:', isGroup, 'newConversationType:', newConversationType.value);
+    // console.log('Creating conversation with isGroup:', isGroup, 'newConversationType:', newConversationType.value);
     const newConv = await chatStore.createConversation(newConversationTitle.value, isGroup);
-    console.log('Created conversation:', newConv);
+    // console.log('Created conversation:', newConv);
     
     // Add selected bots to group conversation
     if (isGroup && selectedBotRoles.value.length > 0) {
@@ -765,7 +765,7 @@ const loadAvailableUsers = async () => {
 
     // First, try to get users from chatStore method (which tries multiple endpoints)
     const apiUsers = await chatStore.getUsers();
-    console.log('Users from API endpoints:', apiUsers);
+    // console.log('Users from API endpoints:', apiUsers);
     
     if (apiUsers && apiUsers.length > 0) {
       // Filter out the current user and users already in the group
@@ -784,7 +784,7 @@ const loadAvailableUsers = async () => {
         );
       }
       
-      console.log('Set available users from API:', availableUsers.value);
+      // console.log('Set available users from API:', availableUsers.value);
       return; // Successfully loaded users
     }
 
@@ -884,7 +884,7 @@ const loadAvailableUsers = async () => {
 
     // Set the available users from our internal collection
     availableUsers.value = filteredUsers;
-    console.log('Set available users from conversation data:', filteredUsers);
+    // console.log('Set available users from conversation data:', filteredUsers);
 
     // If still no users found, provide some demo/test users as a last resort
     if (availableUsers.value.length === 0) {
@@ -905,7 +905,7 @@ const loadAvailableUsers = async () => {
       });
       
       availableUsers.value = filteredDemoUsers;
-      console.log('Set demo users as fallback:', filteredDemoUsers);
+      // console.log('Set demo users as fallback:', filteredDemoUsers);
     }
   } catch (error) {
     console.error('Error preparing user list:', error);
@@ -916,12 +916,12 @@ const loadAvailableUsers = async () => {
 
 // Check if a tag is already added to the current conversation
 const isTagAlreadyAdded = (tagId: number) => {
-  console.log('isTagAlreadyAdded called with tagId:', tagId);
-  console.log('currentConversation:', chatStore.currentConversation);
-  console.log('currentConversation.Tags:', chatStore.currentConversation?.Tags);
+  // console.log('isTagAlreadyAdded called with tagId:', tagId);
+  // console.log('currentConversation:', chatStore.currentConversation);
+  // console.log('currentConversation.Tags:', chatStore.currentConversation?.Tags);
   if (!chatStore.currentConversation || !chatStore.currentConversation.Tags) return false;
   const result = chatStore.currentConversation.Tags.some((t: any) => t.id === tagId);
-  console.log('isTagAlreadyAdded result:', result);
+  // console.log('isTagAlreadyAdded result:', result);
   return result;
 };
 

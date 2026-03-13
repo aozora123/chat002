@@ -55,17 +55,17 @@ export const useAuthStore = defineStore('auth', {
       this.error = null;
       
       try {
-        console.log('Sending login request...');
+        // console.log('Sending login request...');
         const response = await axios.post('/api/auth/login', {
           username,
           password,
         });
         
-        console.log('Login response:', response.data);
+        // console.log('Login response:', response.data);
         
         // Store the returned token and user data without additional validation
         this.token = response.data.token;
-        console.log('Stored token:', this.token);
+        // console.log('Stored token:', this.token);
         this.user = response.data.user;
         localStorage.setItem('token', this.token);
         
@@ -81,20 +81,20 @@ export const useAuthStore = defineStore('auth', {
     
     // Fetches the currently authenticated user's data based on the JWT token
     async fetchCurrentUser() {
-      console.log('Fetching current user with token:', this.token ? 'Exists' : 'Missing');
+      // console.log('Fetching current user with token:', this.token ? 'Exists' : 'Missing');
       if (!this.token) {
         throw new Error('No token available');
       }
       
       try {
-        console.log('Making request to /api/auth/me with token:', this.token.substring(0, 20) + '...');
+        // console.log('Making request to /api/auth/me with token:', this.token.substring(0, 20) + '...');
         const response = await axios.get('/api/auth/me', {
           headers: {
             Authorization: `Bearer ${this.token}`,
           },
         });
         
-        console.log('Response from /api/auth/me:', response.data);
+        // console.log('Response from /api/auth/me:', response.data);
         this.user = response.data;
         this.error = null; // Clear any previous errors
         return response.data;

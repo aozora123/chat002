@@ -69,7 +69,7 @@ export const useChatStore = defineStore('chat', {
           },
         });
 
-        console.log('Loaded conversations:', response.data);
+        // console.log('Loaded conversations:', response.data);
         this.conversations = response.data;
         return response.data;
       } catch (error: any) {
@@ -451,7 +451,7 @@ export const useChatStore = defineStore('chat', {
             });
 
             if (response.data) {
-              console.log(`Successfully fetched users from ${endpoint}`);
+              // console.log(`Successfully fetched users from ${endpoint}`);
               return response.data;
             }
           } catch (endpointError) {

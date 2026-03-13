@@ -183,8 +183,6 @@ export const getConversationsByTag = async (req: Request, res: Response) => {
     
     logger.info('Get conversations by tag request received', { tagId });
 
-    console.log('getConversationsByTag called with tagId:', tagId, 'userId:', userId);
-
     if (!userId) {
       return res.status(401).json({ error: 'User not authenticated' });
     }
@@ -207,9 +205,6 @@ export const getConversationsByTag = async (req: Request, res: Response) => {
     if (tag.userId !== userId) {
       return res.status(403).json({ error: 'Access forbidden' });
     }
-
-    console.log('Tag found:', tag);
-    console.log('Conversations found:', (tag as any).Conversations?.length);
 
     res.json((tag as any).Conversations || []);
   } catch (error: any) {

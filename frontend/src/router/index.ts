@@ -49,7 +49,7 @@ router.beforeEach((to, from, next) => {
   const authStore = useAuthStore();
   const isAuthenticated = authStore.isAuthenticated;
   
-  console.log('Router guard - to:', to.path, 'isAuthenticated:', isAuthenticated, 'token exists:', !!authStore.token);
+  // console.log('Router guard - to:', to.path, 'isAuthenticated:', isAuthenticated, 'token exists:', !!authStore.token);
   
   // If navigation requires authentication and user isn't authenticated
   if (to.meta.requiresAuth && !isAuthenticated) {
@@ -59,16 +59,16 @@ router.beforeEach((to, from, next) => {
       next();
     } else {
       // No token present, go to login
-      console.log('No token found, redirecting to login');
+      // console.log('No token found, redirecting to login');
       next('/login');
     }
   } else if (to.meta.requiresGuest && isAuthenticated) {
     // If trying to access guest-only pages while authenticated, redirect to dashboard
-    console.log('User is authenticated, redirecting from guest route to dashboard');
+    // console.log('User is authenticated, redirecting from guest route to dashboard');
     next('/dashboard');
   } else {
     // Otherwise proceed normally
-    console.log('Proceeding with navigation to', to.path);
+    // console.log('Proceeding with navigation to', to.path);
     next();
   }
 });

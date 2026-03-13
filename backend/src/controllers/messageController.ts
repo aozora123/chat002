@@ -266,18 +266,13 @@ export const createMessage = async (req: Request, res: Response) => {
           for (const bot of botMembers) {
             setTimeout(async () => {
               try {
-                console.log('Generating AI response for bot:', { botType: bot.botType, conversationId, message: content });
                 const aiResponse = await generateAIResponse(content, bot.botType || 'friendly');
-                console.log('AI response generated:', { response: aiResponse.substring(0, 50) + '...' });
-                
-                console.log('Creating bot message:', { senderType: 'bot', conversationId });
-                const botMessage = await Message.create({
+                await Message.create({
                   content: aiResponse,
                   senderType: 'bot',
-                  senderId: null, // 机器人消息不需要 senderId
+                  senderId: null,
                   conversationId,
                 });
-                console.log('Bot message created successfully:', { messageId: botMessage.id });
                 
                 logger.debug('Bot response generated', {
                   botType: bot.botType,
@@ -337,11 +332,7 @@ export const createMessage = async (req: Request, res: Response) => {
             const randomBot = botMembers[Math.floor(Math.random() * botMembers.length)];
             setTimeout(async () => {
               try {
-                console.log('Generating AI response for bot:', { botType: randomBot.botType, conversationId, message: content });
                 const aiResponse = await generateAIResponse(content, randomBot.botType || 'friendly');
-                console.log('AI response generated:', { response: aiResponse.substring(0, 50) + '...' });
-                
-                console.log('Creating bot message:', { senderType: 'bot', senderId: randomBot.id, conversationId });
                 await Message.create({
                   content: aiResponse,
                   senderType: 'bot',
